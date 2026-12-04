@@ -25,7 +25,7 @@ func setup(info: Dictionary, is_new_game: bool) -> void:
 		lbl_date.text = ""
 		btn_select.text = "New Game"
 	else:
-		lbl_info.text = "Day %d  —  %s" % [
+		lbl_info.text = "Day %d  :  %s" % [
 			info["day"],
 			_format_playtime(info["playtime_seconds"])
 		]

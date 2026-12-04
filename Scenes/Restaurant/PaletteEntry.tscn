@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c5o2sq2em4tyk"]
+
+[ext_resource type="Script" uid="uid://dxpe0lfl6gpit" path="res://Scripts/Components/RestaurantEditor/PaletteEntry.gd" id="1_ph6in"]
+
+[node name="PaletteEntry" type="PanelContainer" unique_id=1680101472]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ph6in")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1343160065]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=710204239]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Margin/Row" unique_id=1343599923]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Margin/Row" unique_id=1060746945]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="Cost" type="Label" parent="Margin/Row" unique_id=1787019247]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Place" type="Button" parent="Margin/Row" unique_id=635846697]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Place"

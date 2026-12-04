@@ -10,7 +10,7 @@ class_name RecipeResource
 
 
 # ------------------------------------------------------------------ #
-#  Inner types                                                         #
+#  Inner types                                                       #
 # ------------------------------------------------------------------ #
 
 ## One ingredient slot in the recipe.
@@ -24,7 +24,7 @@ class Ingredient:
 
 
 # ------------------------------------------------------------------ #
-#  Properties                                                          #
+#  Properties                                                        #
 # ------------------------------------------------------------------ #
 
 ## Unique identifier. Example: "tagliatelle_mushroom"
@@ -42,7 +42,7 @@ class Ingredient:
 @export var result_quantity: int = 1
 
 ## Ingredients required. Exported as a Dictionary for .tres compatibility:
-## { "item_id": quantity } — resolved to ItemResource at runtime via RecipeDB.
+## { "item_id": quantity } : resolved to ItemResource at runtime via RecipeDB.
 ## Do not access _ingredients_raw directly in gameplay code;
 ## use get_ingredients() after RecipeDB has resolved the references.
 @export var ingredients_raw: Dictionary = {}
@@ -64,7 +64,7 @@ var _resolved_ingredients: Array = []  # Array[Ingredient]
 
 
 # ------------------------------------------------------------------ #
-#  Runtime API                                                         #
+#  Runtime API                                                       #
 # ------------------------------------------------------------------ #
 
 ## Returns the resolved ingredient list.
@@ -84,7 +84,7 @@ func can_cook(inventory_dict: Dictionary) -> bool:
 
 
 # ------------------------------------------------------------------ #
-#  Validation                                                          #
+#  Validation                                                        #
 # ------------------------------------------------------------------ #
 
 func is_valid() -> bool:

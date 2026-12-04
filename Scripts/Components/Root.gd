@@ -2,12 +2,12 @@ extends Node
 
 ## Root
 ## The persistent root scene. Set this as the Main Scene in Project Settings.
-## It never changes — scenes are loaded as children of SceneContainer.
+## It never changes : scenes are loaded as children of SceneContainer.
 ##
 ## Scene tree layout:
 ##   Root                       (this script)
-##   ├── SceneContainer         (Node — child scenes load here)
-##   └── TransitionLayer        (CanvasLayer, layer=10 — always on top)
+##   ├── SceneContainer         (Node : child scenes load here)
+##   └── TransitionLayer        (CanvasLayer, layer=10 : always on top)
 ##       └── TransitionOverlay  (ColorRect, full-screen, handles fade)
 ##
 ## This node exists only to:

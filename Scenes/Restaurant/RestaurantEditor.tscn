@@ -1,23 +1,41 @@
 [gd_scene format=3 uid="uid://gnbkt5bjikt6"]
 
-[ext_resource type="Script" uid="uid://b48fj1x8dh5v6" path="res://Scripts/Components/RestaurantEditor.gd" id="1_n3mw0"]
+[ext_resource type="Script" uid="uid://b48fj1x8dh5v6" path="res://Scripts/Components/RestaurantEditor/RestaurantEditor.gd" id="1_n3mw0"]
+[ext_resource type="Script" uid="uid://dhx2jytlc0kh2" path="res://Scripts/Components/RestaurantEditor/Registry.gd" id="2_fkple"]
+[ext_resource type="Script" uid="uid://buuuybmg4alkp" path="res://Scripts/Components/RestaurantEditor/GridManager.gd" id="2_jr0qj"]
+[ext_resource type="Script" uid="uid://ctj80l8iyh7b1" path="res://Scripts/Components/RestaurantEditor/GridRenderer.gd" id="3_fkple"]
+[ext_resource type="Script" uid="uid://nwbve5bv7dx2" path="res://Scripts/Components/RestaurantEditor/EditorCamera.gd" id="3_wxfhh"]
+[ext_resource type="Script" uid="uid://dfxb7xf8siixn" path="res://Scripts/Components/RestaurantEditor/PlacementController.gd" id="4_wxfhh"]
+[ext_resource type="Script" uid="uid://bp0rulbnrxh73" path="res://Scripts/Components/RestaurantEditor/EditorUI.gd" id="5_tip2k"]
 
 [node name="RestaurantEditor" type="Node2D" unique_id=801621256]
 script = ExtResource("1_n3mw0")
 
+[node name="Registry" type="Node" parent="." unique_id=122299978]
+script = ExtResource("2_fkple")
+
+[node name="EditorCamera" type="Camera2D" parent="." unique_id=399647373]
+script = ExtResource("3_wxfhh")
+
 [node name="GridManager" type="Node2D" parent="." unique_id=366955998]
+script = ExtResource("2_jr0qj")
+
+[node name="GridRenderer" type="Node2D" parent="." unique_id=990010054]
+script = ExtResource("3_fkple")
 
 [node name="PlacementController" type="Node2D" parent="." unique_id=241778591]
+script = ExtResource("4_wxfhh")
 
 [node name="EditorUI" type="CanvasLayer" parent="." unique_id=1281720955]
 layer = 5
+script = ExtResource("5_tip2k")
 
 [node name="Panel" type="PanelContainer" parent="EditorUI" unique_id=2077625964]
 custom_minimum_size = Vector2(180, 0)
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 34.0
+offset_right = 180.0
+offset_bottom = 341.0
 grow_vertical = 2
+size_flags_vertical = 3
 
 [node name="VBox" type="VBoxContainer" parent="EditorUI/Panel" unique_id=1965408826]
 layout_mode = 2
@@ -28,31 +46,34 @@ text = "Palette"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Toolbar" type="ScrollContainer" parent="EditorUI/Panel/VBox" unique_id=967829026]
+[node name="PaletteScroll" type="ScrollContainer" parent="EditorUI/Panel/VBox" unique_id=967829026]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PaletteContainer" type="VBoxContainer" parent="EditorUI/Panel/VBox/Toolbar" unique_id=290280031]
+[node name="PaletteContainer" type="VBoxContainer" parent="EditorUI/Panel/VBox/PaletteScroll" unique_id=290280031]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Erase" type="Button" parent="EditorUI/Panel/VBox" unique_id=1302684880]
+[node name="Toolbar" type="HBoxContainer" parent="EditorUI/Panel/VBox" unique_id=1601387621]
 layout_mode = 2
+
+[node name="Erase" type="Button" parent="EditorUI/Panel/VBox/Toolbar" unique_id=1302684880]
+layout_mode = 2
+size_flags_horizontal = 3
 toggle_mode = true
 text = "Erase"
 
-[node name="Done" type="Button" parent="EditorUI/Panel/VBox" unique_id=952578577]
+[node name="Exit" type="Button" parent="EditorUI/Panel/VBox/Toolbar" unique_id=952578577]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Done"
 
 [node name="InfoBar" type="PanelContainer" parent="EditorUI" unique_id=971116363]
-anchors_preset = -1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -28.0
+offset_top = 341.0
 offset_right = 180.0
 offset_bottom = 360.0
-size_flags_vertical = 8
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="Info" type="Label" parent="EditorUI/InfoBar" unique_id=830543633]
 layout_mode = 2

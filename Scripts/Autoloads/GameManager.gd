@@ -1,25 +1,15 @@
 extends Node
 
-## GameManager
-## Owns the top-level game mode state machine and the master time scale.
-## Does NOT load scenes — that is SceneManager's responsibility.
-## Does NOT store save data — that is SaveManager's responsibility.
-##
-## Other systems read the current mode to decide their own behaviour,
-## but they should not change the mode directly. Always call
-## GameManager.request_mode_change() so the transition is validated
-## and the signal fires exactly once.
-
-enum Mode {
-	NONE,
-	MAIN_MENU,
-	WEB_EMPTY,
-	OVERWORLD,
-	RESTAURANT,
-	BUILD,
-	FARM,
-	MINIGAME,
-	PAUSED,
+enum Mode { # In base 10, b2 useless here
+	NONE      = 0,
+	MAIN_MENU = 1,
+	WEB_EMPTY = 2,
+	OVERWORLD = 3,
+	RESTAURANT= 4,
+	BUILD     = 5,
+	FARM      = 6,
+	MINIGAME  = 7,
+	PAUSED    = 8,
 }
 
 # Human-readable names used for debug output only.
@@ -39,17 +29,16 @@ const VALID_TRANSITIONS: Dictionary = {
 	Mode.NONE:       [Mode.MAIN_MENU],
 	Mode.MAIN_MENU:  [Mode.OVERWORLD, Mode.WEB_EMPTY],
 	Mode.WEB_EMPTY:  [Mode.MAIN_MENU],
-	Mode.OVERWORLD:  [Mode.RESTAURANT, Mode.FARM, Mode.MAIN_MENU],
+	Mode.OVERWORLD:  [Mode.RESTAURANT, Mode.FARM, Mode.MAIN_MENU, Mode.BUILD],
 	Mode.RESTAURANT: [Mode.BUILD, Mode.OVERWORLD, Mode.PAUSED],
 	Mode.BUILD:      [Mode.RESTAURANT, Mode.OVERWORLD, Mode.PAUSED],
 	Mode.FARM:       [Mode.OVERWORLD, Mode.PAUSED],
 	Mode.MINIGAME:   [Mode.OVERWORLD],
-	Mode.PAUSED:     [Mode.RESTAURANT, Mode.BUILD, Mode.OVERWORLD, Mode.FARM],
+	Mode.PAUSED:     [Mode.MAIN_MENU, Mode.RESTAURANT, Mode.BUILD, Mode.OVERWORLD, Mode.FARM],
 }
 
-
 # ------------------------------------------------------------------ #
-#  State                                                               #
+#  State                                                             #
 # ------------------------------------------------------------------ #
 
 var current_mode: Mode = Mode.NONE
@@ -64,18 +53,16 @@ var time_scale: float = 1.0:
 
 var day_number: int = 1
 
-
 # ------------------------------------------------------------------ #
-#  Lifecycle                                                           #
+#  Lifecycle                                                         #
 # ------------------------------------------------------------------ #
 
 func _ready() -> void:
 	# Verify EventBus is available (autoload order matters in Project Settings).
 	assert(EventBus != null, "GameManager: EventBus autoload not found. Check autoload order.")
 
-
 # ------------------------------------------------------------------ #
-#  Mode transitions                                                    #
+#  Mode transitions                                                  #
 # ------------------------------------------------------------------ #
 
 ## Request a transition to [param next_mode].
@@ -89,33 +76,27 @@ func request_mode_change(next_mode: Mode) -> bool:
 			]
 		)
 		return false
-
+	
 	var previous: Mode = current_mode
-
+	
 	if next_mode == Mode.PAUSED:
 		_mode_before_pause = current_mode
-
+	
 	_set_mode(next_mode)
 	EventBus.game_mode_changed.emit(previous, current_mode)
 	return true
 
-
-## Convenience wrapper: resume from PAUSED back to the previous mode.
 func resume() -> bool:
 	if current_mode != Mode.PAUSED:
 		push_warning("GameManager: resume() called but mode is not PAUSED.")
 		return false
 	return request_mode_change(_mode_before_pause)
 
-
-## Returns whether the game is currently in an active gameplay mode
-## (i.e. a save is loaded and the player is in the world).
 func is_in_game() -> bool:
-	return current_mode not in [Mode.NONE, Mode.MAIN_MENU]
-
+	return current_mode not in [Mode.NONE, Mode.MAIN_MENU, Mode.WEB_EMPTY]
 
 # ------------------------------------------------------------------ #
-#  Day cycle                                                           #
+#  Day cycle                                                         #
 # ------------------------------------------------------------------ #
 
 func advance_day() -> void:
@@ -123,15 +104,13 @@ func advance_day() -> void:
 	day_number += 1
 	EventBus.day_started.emit(day_number)
 
-
 # ------------------------------------------------------------------ #
-#  Internal                                                            #
+#  Internal                                                          #
 # ------------------------------------------------------------------ #
 
 func _is_transition_valid(from: Mode, to: Mode) -> bool:
 	var allowed: Array = VALID_TRANSITIONS.get(from, [])
 	return to in allowed
-
 
 func _set_mode(mode: Mode) -> void:
 	current_mode = mode

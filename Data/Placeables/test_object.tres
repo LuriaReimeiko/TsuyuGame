@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PlaceableData" format=3 uid="uid://dpe5oihabosee"]
+
+[ext_resource type="Script" uid="uid://behlgk21dxv2q" path="res://Scripts/Resources/PlaceableResource.gd" id="1_nshyi"]
+
+[resource]
+script = ExtResource("1_nshyi")
+id = &"test_object"
+display_name = "Test Object"
+metadata/_custom_type_script = "uid://behlgk21dxv2q"

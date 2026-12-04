@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PlaceableData" format=3 uid="uid://otevq7sxscb7"]
+
+[ext_resource type="Texture2D" uid="uid://bn74kn7jamnkk" path="res://Assets/chair.png" id="1_n7evq"]
+[ext_resource type="Script" uid="uid://behlgk21dxv2q" path="res://Scripts/Resources/PlaceableResource.gd" id="1_stvhe"]
+
+[resource]
+script = ExtResource("1_stvhe")
+id = &"test_chair"
+display_name = "Test Chair"
+icon = ExtResource("1_n7evq")
+placed_sprite = ExtResource("1_n7evq")
+type = 1
+is_interest_point = true
+metadata/_custom_type_script = "uid://behlgk21dxv2q"

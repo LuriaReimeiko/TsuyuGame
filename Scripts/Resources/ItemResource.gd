@@ -1,15 +1,8 @@
 extends Resource
 class_name ItemResource
 
-## ItemResource
-##
-## Create instances as .tres files under res://data/items/
-## Naming convention: item_mushroom_chanterelle.tres
-##                    item_fish_trout.tres
-##                    item_herb_thyme.tres
-
 # ------------------------------------------------------------------ #
-#  Enums                                                               #
+#  Enums                                                             #
 # ------------------------------------------------------------------ #
 
 enum Category {
@@ -21,13 +14,11 @@ enum Category {
 	MISC,       ## Anything that doesn't fit above.
 }
 
-
 # ------------------------------------------------------------------ #
-#  Properties                                                          #
+#  Properties                                                        #
 # ------------------------------------------------------------------ #
-
 ## Unique identifier used throughout code. Never changes after creation.
-## Snake_case, no spaces. Example: "mushroom_chanterelle"
+## snake_case
 @export var id: StringName = &""
 
 @export var display_name: String = ""
@@ -49,9 +40,8 @@ enum Category {
 ## Flavour text shown in the inventory tooltip. Optional.
 @export_multiline var description: String = ""
 
-
 # ------------------------------------------------------------------ #
-#  Validation                                                          #
+#  Validation                                                        #
 # ------------------------------------------------------------------ #
 
 ## Called in the editor and at runtime to catch misconfigured items.

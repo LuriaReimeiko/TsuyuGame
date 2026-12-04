@@ -3,7 +3,7 @@ extends Control
 ## MainMenu
 ## Handles the main menu UI: new game, continue, slot selection, quit.
 ## Reads slot info from SaveManager to populate the save slot display.
-## Does not know about scenes or game state directly — it requests
+## Does not know about scenes or game state directly : it requests
 ## transitions via GameManager and SceneManager.
 
 
@@ -21,7 +21,7 @@ extends Control
 @onready var slot_container: VBoxContainer = $Layout/SlotPanel/Separator/SlotContainer
 @onready var slot_label: Label = $Layout/SlotPanel/Separator/SlotLabel
 
-## Preloaded slot entry scene — a small panel showing day, playtime, date.
+## Preloaded slot entry scene : a small panel showing day, playtime, date.
 ## Create SlotEntry.tscn as a simple panel with labels; wire it below.
 const SLOT_ENTRY_SCENE: PackedScene = preload("res://Scenes/Ui/SlotEntry.tscn")
 
